@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Anganwadi Nutrition Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">&#127793;</span>
+                <span>Anganwadi Nutrition</span>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">&#9776; Menu</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="DashboardServlet">Dashboard</a></li>
+                <li><a href="child-details.html">Child Assessment</a></li>
+                <li><a href="meal-planner.html">Meal Planner</a></li>
+                <li><a href="nutrition-awareness.html">Nutrition Guide</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>&#129309; About This Community Project</h2>
+            <p>Helping Anganwadi centers and families build a healthier foundation for children under 6 years.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="icon-circle">&#127919;</div>
+                <h3>Purpose of the Project</h3>
+                <p>
+                    The <strong>Diet &amp; Nutrition Awareness Tool for Anganwadi Children</strong> is a 2nd-year BTech
+                    community engineering project designed to spread practical nutrition awareness using
+                    affordable, everyday Indian food items.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-circle">&#128105;&#8205;&#127979;</div>
+                <h3>How It Helps Workers &amp; Parents</h3>
+                <p>
+                    Anganwadi workers can record child measurements, view WHO age- and sex-specific growth
+                    screening indicators, track real summary statistics on the dashboard, and share
+                    practical meal plans with parents.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-circle">&#128154;</div>
+                <h3>Why Child Nutrition Matters</h3>
+                <p>
+                    The first 6 years of life are critical for physical growth and brain development.
+                    Proper nutrition prevents undernutrition and anemia, improves school readiness, and
+                    strengthens immunity.
+                </p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 10px;">
+            <h2>&#128187; Project Technical Overview</h2>
+            <p>Simple, clean full-stack architecture</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Technology Used</th>
+                        <th>Role in the Website</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frontend Structure</strong></td>
+                        <td>HTML5 &amp; JSP</td>
+                        <td>Web pages, navigation, child assessment forms, dashboard, and result views</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Styling</strong></td>
+                        <td>CSS3</td>
+                        <td>Modern healthcare green, white, and light orange responsive UI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Client-Side Logic</strong></td>
+                        <td>JavaScript</td>
+                        <td>Form validation, mobile menu toggle, and age + gender meal planner</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Backend</strong></td>
+                        <td>Java Servlets &amp; WHO Screening Model</td>
+                        <td>Validates data, computes WHO Weight/Height-for-Age indicators, and serves Dashboard</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Database &amp; Security</strong></td>
+                        <td>JDBC (MySQL / PostgreSQL) + Env Vars</td>
+                        <td>Persists child records securely using environment variables</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Diet &amp; Nutrition Awareness Tool for Anganwadi Children</strong></p>
+        <p>Community Engineering Project &bull; Screening &amp; Awareness Only (Below 6 Years)</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="DashboardServlet">Dashboard</a>
+            <a href="child-details.html">Child Assessment</a>
+            <a href="meal-planner.html">Meal Planner</a>
+            <a href="nutrition-awareness.html">Nutrition Guide</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

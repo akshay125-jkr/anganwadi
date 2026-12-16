@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balanced Meal Planner - Anganwadi Nutrition Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">&#127793;</span>
+                <span>Anganwadi Nutrition</span>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">&#9776; Menu</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="DashboardServlet">Dashboard</a></li>
+                <li><a href="child-details.html">Child Assessment</a></li>
+                <li><a href="meal-planner.html" class="active">Meal Planner</a></li>
+                <li><a href="nutrition-awareness.html">Nutrition Guide</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>&#127858; Balanced Indian Meal Planner</h2>
+            <p>Select the child's age group and gender for affordable Indian meal plans across all food groups.</p>
+        </div>
+
+        <div class="form-card" style="max-width: 840px;">
+            <div class="form-row" style="align-items: end;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="ageGroup">Child's Age Group:</label>
+                    <select id="ageGroup" onchange="generateMealPlan()">
+                        <option value="6-12m">6 to 12 Months (Infants)</option>
+                        <option value="1-3y" selected>1 to 3 Years (Toddlers)</option>
+                        <option value="3-6y">3 to 6 Years (Pre-School / Anganwadi)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="mealGender">Child's Gender:</label>
+                    <select id="mealGender" onchange="generateMealPlan()">
+                        <option value="Male">Male (Boy)</option>
+                        <option value="Female">Female (Girl)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <button type="button" class="btn btn-primary" onclick="generateMealPlan()" style="width: 100%;">
+                        Generate Meal Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mealPlanSummary" class="info-banner"></div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Meal Time</th>
+                        <th>Suggested Indian Foods</th>
+                        <th>Food Groups</th>
+                        <th>Recommended Portion</th>
+                        <th>Key Nutrients</th>
+                    </tr>
+                </thead>
+                <tbody id="mealPlanBody"></tbody>
+            </table>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3>&#129371; Age-Appropriate Textures</h3>
+                <p>
+                    <strong>6&ndash;12 Months:</strong> Smooth, mashed foods (ragi porridge, soft khichdi).<br>
+                    <strong>1&ndash;3 Years:</strong> Soft bite-sized foods (idli &amp; sambar, vegetable upma).<br>
+                    <strong>3&ndash;6 Years:</strong> Regular soft family meals with whole grains and fruits.
+                </p>
+            </div>
+            <div class="card">
+                <h3>&#129309; Healthy Feeding Practices</h3>
+                <p>
+                    Wash hands before cooking and eating. Serve small, frequent meals patiently without forcing,
+                    and offer clean boiled or filtered water throughout the day.
+                </p>
+            </div>
+            <div class="card">
+                <h3>&#9888;&#65039; Food Allergies &amp; Alternatives</h3>
+                <p>
+                    Watch for allergies to <strong>milk, eggs, or peanuts</strong>. If allergic, replace milk with
+                    soy/ragi-dal preparations, eggs with moong sprouts/paneer, and peanuts with roasted chana.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Diet &amp; Nutrition Awareness Tool for Anganwadi Children</strong></p>
+        <p>Community Engineering Project &bull; Screening &amp; Awareness Only (Below 6 Years)</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="DashboardServlet">Dashboard</a>
+            <a href="child-details.html">Child Assessment</a>
+            <a href="meal-planner.html">Meal Planner</a>
+            <a href="nutrition-awareness.html">Nutrition Guide</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

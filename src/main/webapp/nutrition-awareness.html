@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Guide &amp; Tips - Anganwadi Nutrition Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">&#127793;</span>
+                <span>Anganwadi Nutrition</span>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">&#9776; Menu</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="DashboardServlet">Dashboard</a></li>
+                <li><a href="child-details.html">Child Assessment</a></li>
+                <li><a href="meal-planner.html">Meal Planner</a></li>
+                <li><a href="nutrition-awareness.html" class="active">Nutrition Guide</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>&#129365; Essential Nutrients &amp; Balanced Nutrition (0&ndash;6 Years)</h2>
+            <p>Simple guide to key nutrients, why children need them, and affordable Indian food sources.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card nutrient-card">
+                <div class="icon-circle">&#129370;</div>
+                <h3>1. Proteins (Body Building)</h3>
+                <p><strong>Importance:</strong> Builds muscles, repairs tissues, and supports steady height and weight gain.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Moong &amp; Toor Dal</span>
+                    <span class="food-badge">Milk &amp; Curd</span>
+                    <span class="food-badge">Eggs</span>
+                    <span class="food-badge">Sprouts</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card orange-top">
+                <div class="icon-circle">&#127834;</div>
+                <h3>2. Carbohydrates (Daily Energy)</h3>
+                <p><strong>Importance:</strong> Supplies main daily fuel so children can play, learn, and stay active.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Rice</span>
+                    <span class="food-badge">Wheat Roti</span>
+                    <span class="food-badge">Ragi (Nachni)</span>
+                    <span class="food-badge">Banana &amp; Potato</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card">
+                <div class="icon-circle">&#129372;</div>
+                <h3>3. Healthy Fats (Brain Growth)</h3>
+                <p><strong>Importance:</strong> Gives concentrated energy in small portions and helps brain development.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Ghee (1 tsp)</span>
+                    <span class="food-badge">Groundnuts</span>
+                    <span class="food-badge">Sesame (Til)</span>
+                    <span class="food-badge">Coconut</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card orange-top">
+                <div class="icon-circle">&#127818;</div>
+                <h3>4. Vitamins (Immunity)</h3>
+                <p><strong>Importance:</strong> Protects eyes and skin, prevents infections, and boosts natural immunity.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Carrots</span>
+                    <span class="food-badge">Papaya &amp; Mango</span>
+                    <span class="food-badge">Guava &amp; Amla</span>
+                    <span class="food-badge">Tomatoes</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card">
+                <div class="icon-circle">&#127793;</div>
+                <h3>5. Minerals (Body Functions)</h3>
+                <p><strong>Importance:</strong> Supports nerve function, growth, water balance, and overall strength.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Green Leafy Veg</span>
+                    <span class="food-badge">Pulses</span>
+                    <span class="food-badge">Whole Grains</span>
+                    <span class="food-badge">Seasonal Fruits</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card orange-top">
+                <div class="icon-circle">&#129460;</div>
+                <h3>6. Calcium (Strong Bones &amp; Teeth)</h3>
+                <p><strong>Importance:</strong> Essential for strong bones, healthy teeth, and proper muscle movement.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Ragi (Nachni)</span>
+                    <span class="food-badge">Milk &amp; Curd</span>
+                    <span class="food-badge">Sesame Seeds</span>
+                    <span class="food-badge">Paneer</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card">
+                <div class="icon-circle">&#129656;</div>
+                <h3>7. Iron (Healthy Blood)</h3>
+                <p><strong>Importance:</strong> Prevents anemia and tiredness, keeping children alert and energetic.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Spinach (Palak)</span>
+                    <span class="food-badge">Jaggery (Gud)</span>
+                    <span class="food-badge">Roasted Chana</span>
+                    <span class="food-badge">Ragi</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card orange-top">
+                <div class="icon-circle">&#128167;</div>
+                <h3>8. Clean Water (Hydration)</h3>
+                <p><strong>Importance:</strong> Helps digestion, carries nutrients, and prevents dehydration in summer.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Boiled/Filtered Water</span>
+                    <span class="food-badge">Buttermilk (Chaas)</span>
+                    <span class="food-badge">Dal Soup</span>
+                    <span class="food-badge">Coconut Water</span>
+                </div>
+            </div>
+
+            <div class="card nutrient-card">
+                <div class="icon-circle">&#127869;</div>
+                <h3>9. Balanced Nutrition</h3>
+                <p><strong>Importance:</strong> Combining grains, pulses, vegetables, fruits, and dairy in every day's meals ensures complete growth.</p>
+                <div class="food-badge-list">
+                    <span class="food-badge">Dal + Rice + Veg</span>
+                    <span class="food-badge">Idli + Sambar</span>
+                    <span class="food-badge">Veg Khichdi + Curd</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Section: Practical Tips for Parents & Anganwadi Workers -->
+        <div class="section-header" style="margin-top: 10px;">
+            <h2>&#128218; Practical Nutrition Tips for Parents &amp; Anganwadi Workers</h2>
+            <p>Simple everyday habits that make a big difference in child health.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>&#128106; Tips for Parents</h3>
+                <p>
+                    &bull; Feed <strong>small, frequent meals</strong> (4&ndash;5 times a day) because young children have small stomachs.<br>
+                    &bull; Pair <strong>iron-rich foods</strong> (palak, ragi, dal) with <strong>Vitamin C</strong> (lemon, guava, orange) for better absorption.<br>
+                    &bull; Avoid packaged chips, biscuits, and sugary drinks &mdash; choose bananas, chikki, or roasted chana instead.<br>
+                    &bull; Offer plenty of clean drinking water and encourage active outdoor play.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>&#128105;&#8205;&#127979; Tips for Anganwadi Workers</h3>
+                <p>
+                    &bull; Measure <strong>weight and height monthly</strong> and track trends using WHO child growth charts.<br>
+                    &bull; Ensure <strong>handwashing with soap</strong> before preparing and serving mid-day meals.<br>
+                    &bull; Serve warm, freshly cooked khichdi, ragi malt, or idli-sambar with seasonal vegetables.<br>
+                    &bull; Refer any child below WHO <strong>-3 SD</strong> promptly to the nearest PHC / medical officer.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Diet &amp; Nutrition Awareness Tool for Anganwadi Children</strong></p>
+        <p>Community Engineering Project &bull; Screening &amp; Awareness Only (Below 6 Years)</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="DashboardServlet">Dashboard</a>
+            <a href="child-details.html">Child Assessment</a>
+            <a href="meal-planner.html">Meal Planner</a>
+            <a href="nutrition-awareness.html">Nutrition Guide</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

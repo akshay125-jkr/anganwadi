@@ -1,0 +1,23 @@
+# Environment variables and secrets
+.env
+.env.*
+
+# Java compiled files and packages
+*.class
+*.war
+*.ear
+target/
+build/
+out/
+
+# IDE metadata
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
