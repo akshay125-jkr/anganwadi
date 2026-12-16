@@ -82,18 +82,19 @@ public class ChildServlet extends HttpServlet {
 
         String insertSql = "INSERT INTO child_details (child_name, age, gender, weight, height) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(insertSql)) {
+        try (Connection conn = DBConnection.getConnection()) {
+            ensureTableExists(conn);
+            try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
+                ps.setString(1, child.getChildName());
+                ps.setDouble(2, child.getAge());
+                ps.setString(3, child.getGender());
+                ps.setDouble(4, child.getWeight());
+                ps.setDouble(5, child.getHeight());
 
-            ps.setString(1, child.getChildName());
-            ps.setDouble(2, child.getAge());
-            ps.setString(3, child.getGender());
-            ps.setDouble(4, child.getWeight());
-            ps.setDouble(5, child.getHeight());
-
-            int rowsAffected = ps.executeUpdate();
-            if (rowsAffected > 0) {
-                request.setAttribute("successMessage", "Child details saved and WHO growth screening completed!");
+                int rowsAffected = ps.executeUpdate();
+                if (rowsAffected > 0) {
+                    request.setAttribute("successMessage", "Child details saved and WHO growth screening completed!");
+                }
             }
 
         } catch (ClassNotFoundException e) {
@@ -108,24 +109,49 @@ public class ChildServlet extends HttpServlet {
         request.getRequestDispatcher("child-details.jsp").forward(request, response);
     }
 
+    private static void ensureTableExists(Connection conn) throws SQLException {
+        String createSql = DBConnection.isPostgres()
+                ? "CREATE TABLE IF NOT EXISTS child_details ("
+                    + "id SERIAL PRIMARY KEY, "
+                    + "child_name VARCHAR(100) NOT NULL, "
+                    + "age DOUBLE PRECISION NOT NULL, "
+                    + "gender VARCHAR(20) NOT NULL, "
+                    + "weight DOUBLE PRECISION NOT NULL, "
+                    + "height DOUBLE PRECISION NOT NULL, "
+                    + "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
+                : "CREATE TABLE IF NOT EXISTS child_details ("
+                    + "id INT AUTO_INCREMENT PRIMARY KEY, "
+                    + "child_name VARCHAR(100) NOT NULL, "
+                    + "age DOUBLE NOT NULL, "
+                    + "gender VARCHAR(20) NOT NULL, "
+                    + "weight DOUBLE NOT NULL, "
+                    + "height DOUBLE NOT NULL, "
+                    + "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)";
+        try (PreparedStatement ps = conn.prepareStatement(createSql)) {
+            ps.execute();
+        }
+    }
+
     public static List<Child> fetchAllChildren(HttpServletRequest request) {
         List<Child> list = new ArrayList<>();
         String selectSql = "SELECT id, child_name, age, gender, weight, height, created_at FROM child_details ORDER BY id DESC";
 
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(selectSql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DBConnection.getConnection()) {
+            ensureTableExists(conn);
+            try (PreparedStatement ps = conn.prepareStatement(selectSql);
+                 ResultSet rs = ps.executeQuery()) {
 
-            while (rs.next()) {
-                Child c = new Child();
-                c.setId(rs.getInt("id"));
-                c.setChildName(rs.getString("child_name"));
-                c.setAge(rs.getDouble("age"));
-                c.setGender(rs.getString("gender"));
-                c.setWeight(rs.getDouble("weight"));
-                c.setHeight(rs.getDouble("height"));
-                c.setCreatedAt(rs.getString("created_at"));
-                list.add(c);
+                while (rs.next()) {
+                    Child c = new Child();
+                    c.setId(rs.getInt("id"));
+                    c.setChildName(rs.getString("child_name"));
+                    c.setAge(rs.getDouble("age"));
+                    c.setGender(rs.getString("gender"));
+                    c.setWeight(rs.getDouble("weight"));
+                    c.setHeight(rs.getDouble("height"));
+                    c.setCreatedAt(rs.getString("created_at"));
+                    list.add(c);
+                }
             }
 
         } catch (Exception e) {

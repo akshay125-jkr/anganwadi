@@ -21,6 +21,6 @@ RUN curl -fsSL -o /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/postgresql-42.7.3.j
     curl -fsSL -o /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/mysql-connector-j-8.4.0.jar \
       https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar
 
-# Render provides PORT env var (defaults to 8080 locally)
+# Render provides PORT env var (defaults to 8080 locally); disable shutdown port 8005 in container
 EXPOSE 8080
-CMD ["sh", "-c", "sed -i \"s/port=\\\"8080\\\"/port=\\\"${PORT:-8080}\\\"/\" /usr/local/tomcat/conf/server.xml && catalina.sh run"]
+CMD ["sh", "-c", "sed -i 's/port=\"8005\"/port=\"-1\"/' /usr/local/tomcat/conf/server.xml && sed -i \"s/port=\\\"8080\\\"/port=\\\"${PORT:-8080}\\\"/\" /usr/local/tomcat/conf/server.xml && catalina.sh run"]

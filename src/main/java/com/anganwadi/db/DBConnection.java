@@ -11,7 +11,7 @@ import java.sql.SQLException;
 public class DBConnection {
 
     private static final String DEFAULT_URL =
-            "jdbc:mysql://localhost:3306/anganwadi_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+            "jdbc:mysql://localhost:3306/anganwadi_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectTimeout=3000";
 
     public static Connection getConnection() throws ClassNotFoundException, SQLException {
         String url = getEnvOrDefault("DB_URL", DEFAULT_URL);
@@ -24,7 +24,13 @@ public class DBConnection {
             Class.forName("com.mysql.cj.jdbc.Driver");
         }
 
+        DriverManager.setLoginTimeout(4);
         return DriverManager.getConnection(url, user, password);
+    }
+
+    public static boolean isPostgres() {
+        String url = getEnvOrDefault("DB_URL", DEFAULT_URL);
+        return url.startsWith("jdbc:postgresql:");
     }
 
     private static String getEnvOrDefault(String key, String fallback) {
