@@ -7,18 +7,19 @@ RUN rm -rf /usr/local/tomcat/webapps/ROOT
 # Copy webapp static files, JSPs, and WEB-INF
 COPY src/main/webapp /usr/local/tomcat/webapps/ROOT
 
-# Compile Java Servlets & Models into WEB-INF/classes
-RUN mkdir -p /usr/local/tomcat/webapps/ROOT/WEB-INF/classes && \
-    javac -cp "/usr/local/tomcat/lib/servlet-api.jar" \
-          -d /usr/local/tomcat/webapps/ROOT/WEB-INF/classes \
-          $(find /usr/local/tomcat/webapps/ROOT/../../.. -name "*.java" 2>/dev/null || true)
-
-# Copy and compile Java source cleanly
+# Copy and compile Java Servlets & Models into WEB-INF/classes
 COPY src/main/java /tmp/java-src
-RUN javac -cp "/usr/local/tomcat/lib/servlet-api.jar" \
+RUN mkdir -p /usr/local/tomcat/webapps/ROOT/WEB-INF/classes /usr/local/tomcat/webapps/ROOT/WEB-INF/lib && \
+    javac -cp "/usr/local/tomcat/lib/servlet-api.jar" \
           -d /usr/local/tomcat/webapps/ROOT/WEB-INF/classes \
           $(find /tmp/java-src -name "*.java") && \
     rm -rf /tmp/java-src
+
+# Include PostgreSQL & MySQL JDBC drivers so DB_URL works out of the box on Render
+RUN curl -fsSL -o /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/postgresql-42.7.3.jar \
+      https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.3/postgresql-42.7.3.jar && \
+    curl -fsSL -o /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/mysql-connector-j-8.4.0.jar \
+      https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar
 
 # Render provides PORT env var (defaults to 8080 locally)
 EXPOSE 8080
