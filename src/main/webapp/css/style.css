@@ -480,6 +480,37 @@ body {
     color: var(--text-dark);
 }
 
+/* ---------- Health-Based Meal Plan Distinction (Green vs Orange) ---------- */
+.meal-plan-healthy {
+    border: 2px solid var(--green-medium);
+    border-top: 6px solid var(--green-primary);
+    background-color: #f4fbf6;
+}
+
+.meal-plan-healthy th {
+    background-color: var(--green-primary);
+}
+
+.meal-plan-support {
+    border: 2px solid var(--orange-accent);
+    border-top: 6px solid var(--orange-dark);
+    background-color: #fff9f2;
+}
+
+.meal-plan-support th {
+    background-color: var(--orange-dark);
+}
+
+.medical-alert-box {
+    background-color: var(--error-bg);
+    color: var(--error-red);
+    border: 2px solid #e57373;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
 /* ---------- Tables ---------- */
 .table-wrapper {
     width: 100%;

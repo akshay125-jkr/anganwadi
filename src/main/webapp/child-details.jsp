@@ -40,6 +40,7 @@
                 <li><a href="DashboardServlet">Dashboard</a></li>
                 <li><a href="child-details.html" class="active">Child Assessment</a></li>
                 <li><a href="meal-planner.html">Meal Planner</a></li>
+                <li><a href="HealthMealPlannerServlet">Health-Based Meal Planner</a></li>
                 <li><a href="nutrition-awareness.html">Nutrition Guide</a></li>
                 <li><a href="about.html">About Us</a></li>
             </ul>
@@ -118,7 +119,8 @@
                 </div>
 
                 <div class="btn-group" style="justify-content: flex-start;">
-                    <a href="meal-planner.html?ageGroup=<%= ageGroupParam %>&amp;gender=<%= genderParam %>" class="btn btn-primary">View Recommended Meal Plan</a>
+                    <a href="HealthMealPlannerServlet" class="btn btn-primary">Open Health-Based Meal Planner</a>
+                    <a href="meal-planner.html?ageGroup=<%= ageGroupParam %>&amp;gender=<%= genderParam %>" class="btn btn-outline">Age Meal Planner</a>
                     <a href="child-details.html" class="btn btn-secondary">Assess Another Child</a>
                     <a href="DashboardServlet" class="btn btn-outline">Open Dashboard</a>
                 </div>

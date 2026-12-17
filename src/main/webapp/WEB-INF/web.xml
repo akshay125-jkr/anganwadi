@@ -31,4 +31,14 @@
         <url-pattern>/DashboardServlet</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>HealthMealPlannerServlet</servlet-name>
+        <servlet-class>com.anganwadi.servlet.HealthMealPlannerServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>HealthMealPlannerServlet</servlet-name>
+        <url-pattern>/HealthMealPlannerServlet</url-pattern>
+    </servlet-mapping>
+
 </web-app>

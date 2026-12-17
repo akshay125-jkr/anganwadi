@@ -40,6 +40,7 @@
                 <li><a href="DashboardServlet" class="active">Dashboard</a></li>
                 <li><a href="child-details.html">Child Assessment</a></li>
                 <li><a href="meal-planner.html">Meal Planner</a></li>
+                <li><a href="HealthMealPlannerServlet">Health-Based Meal Planner</a></li>
                 <li><a href="nutrition-awareness.html">Nutrition Guide</a></li>
                 <li><a href="about.html">About Us</a></li>
             </ul>
@@ -157,7 +158,7 @@
                             <td><%= c.getWeight() %> kg / <%= c.getHeight() %> cm</td>
                             <td><span class="status-badge <%= statusClass(c.getWeightForAgeStatus()) %>"><%= escapeHtml(c.getWeightForAgeStatus()) %></span></td>
                             <td><span class="status-badge <%= statusClass(c.getHeightForAgeStatus()) %>"><%= escapeHtml(c.getHeightForAgeStatus()) %></span></td>
-                            <td><a href="meal-planner.html?ageGroup=<%= c.getMealAgeGroupCode() %>&amp;gender=<%= gParam %>" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.82rem;">View Plan</a></td>
+                            <td><a href="HealthMealPlannerServlet?childId=<%= c.getId() %>" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.82rem;">Health Meal Plan</a></td>
                         </tr>
                     <%     }
                        } else { %>
